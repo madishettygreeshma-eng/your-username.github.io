@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YatraGuide AI Travel Assistant - Advanced Features</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            --primary: #0F4C81;
+            --primary-light: #1A5F9A;
+            --secondary: #FF6B35;
+            --accent: #00A896;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --gray: #6C757D;
+            --gray-light: #E9ECEF;
+            --success: #28A745;
+            --warning: #FFC107;
+            --danger: #DC3545;
+            --safety: #17A2B8;
+            --kids: #FFC107;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: minmax(380px, 420px) 1fr minmax(320px, 350px);
+            gap: 0;
+            height: 100%;
+            max-width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Left Sidebar: Enhanced Travel Planner */
+        .travel-planner {
+            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 30px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Safety Co-Pilot Section */
+        .safety-copilot {
+            background: linear-gradient(135deg, rgba(23,162,184,0.2), rgba(23,162,184,0.1));
+            border: 2px solid var(--safety);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .safety-copilot h3 {
+            color: var(--safety);
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .safety-score {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .safety-meter {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0deg 252deg, var(--warning) 252deg 288deg, var(--danger) 288deg 360deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--success);
+            position: relative;
+        }
+
+        .safety-meter::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .safety-features {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .safety-feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Planner Sections */
+        .planner-section {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-destinations {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .destination-chip {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 15px 12px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .destination-chip:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .kids-friendly {
+            background: linear-gradient(135deg, var(--kids), #ff8f00);
+            color: white !important;
+            border-color: var(--kids);
+        }
+
+        /* Main Chat Area */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border-left: 1px solid var(--gray-light);
+            border-right: 1px solid var(--gray-light);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 25px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            background: var(--light);
+        }
+
+        /* Itinerary Comparison Cards */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .itinerary-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .itinerary-card.selected {
+            border-color: var(--accent);
+            box-shadow: 0 12px 40px rgba(0,168,150,0.3);
+            transform: translateY(-5px);
+        }
+
+        .itinerary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .itinerary-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .itinerary-price {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .itinerary-score {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .kids-indicator {
+            background: var(--kids);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .select-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .budget .select-btn { background: var(--success); color: white; }
+        .balanced .select-btn { background: var(--accent); color: white; }
+        .luxury .select-btn { background: var(--secondary); color: white; }
+
+        /* Right Sidebar: Enhanced Summary */
+        .trip-summary {
+            background: white;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--gray-light);
+            overflow-y: auto;
+        }
+
+        /* Rest of styles remain same as previous version */
+        .summary-header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid var(--gray-light); }
+        .summary-title { font-size: 20px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+        .current-trip { background: linear-gradient(135deg, var(--success), #20c997); color: white; padding: 25px; border-radius: 16px; text-align: center; margin-bottom: 25px; flex-shrink: 0; }
+        .trip-destination { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .trip-status { font-size: 14px; opacity: 0.95; }
+        .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: auto; }
+        .metric-item { text-align: center; padding: 20px 15px; background: var(--light); border-radius: 12px; }
+        .metric-value { font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+        .input-section { padding: 25px 40px; background: white; border-top: 2px solid var(--gray-light); flex-shrink: 0; display: flex; align-items: center; gap: 20px; }
+        .input-wrapper { flex: 1; position: relative; }
+        .input-wrapper input { width: 100%; padding: 20px 25px; border: 2px solid transparent; border-radius: 50px; font-size: 16px; outline: none; transition: var(--transition); background: var(--light); }
+        .input-wrapper:focus-within input { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.1); background: white; }
+        .send-btn { width: 65px; height: 65px; border-radius: 50%; background: linear-gradient(135deg, var(--secondary), var(--accent)); color: white; border: none; font-size: 20px; cursor: pointer; transition: var(--transition); box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4); flex-shrink: 0; }
+        .send-btn:hover { transform: translateY(-4px) scale(1.05); }
+        .btn { padding: 14px 28px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .chat-messages::-webkit-scrollbar { width: 8px; }
+        .chat-messages::-webkit-scrollbar-track { background: var(--gray-light); border-radius: 4px; }
+        .chat-messages::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+        .message { display: flex; max-width: 75%; animation: slideIn 0.4s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .message.ai { align-self: flex-start; }
+        .message.user { align-self: flex-end; flex-direction: row-reverse; }
+        .message-content { padding: 22px 28px; border-radius: 24px; line-height: 1.6; box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1); word-wrap: break-word; }
+        .ai .message-content { background: white; color: var(--dark); border-top-left-radius: 8px; }
+        .user .message-content { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border-top-right-radius: 8px; }
+        .message-icon { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 18px; flex-shrink: 0; font-size: 22px; box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+        .ai .message-icon { background: linear-gradient(135deg, var(--accent), #00d4aa); }
+        .user .message-icon { background: linear-gradient(135deg, var(--secondary), #ff8a50); }
+        .typing-indicator { display: flex; align-items: center; gap: 12px; padding: 18px 25px; color: var(--gray); font-style: italic; }
+        .typing-dots { display: flex; gap: 4px; }
+        .typing-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); animation: typing 1.4s infinite; }
+        @keyframes typing { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-10px); } }
+        @media (max-width: 1200px) { .main-wrapper { grid-template-columns: 1fr; grid-template-rows: minmax(350px, auto) 1fr minmax(300px, auto); height: auto; max-height: 80vh; } }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Enhanced Left Sidebar -->
+        <div class="travel-planner">
+            <div class="logo-container">
+                <div class="logo">YG</div>
+                <div>
+                    <div class="logo-text">YatraGuide</div>
+                    <div class="tagline">Your Travel Planning Assistant</div>
+                </div>
+            </div>
+
+            <!-- Safety Co-Pilot -->
+            <div class="safety-copilot">
+                <h3><i class="fas fa-shield-alt"></i> Safety Co-Pilot</h3>
+                <div class="safety-score">
+                    <div class="safety-meter">92%</div>
+                    <div>
+                        <div style="font-size: 14px; font-weight: 600;">Destination Safety</div>
+                        <div style="font-size: 12px; opacity: 0.9;">Real-time alerts • Local insights</div>
+                    </div>
+                </div>
+                <div class="safety-features">
+                    <div class="safety-feature"><i class="fas fa-check-circle" style="color: var(--success);"></i>Women safety rating: High</div>
+                    <div class="safety-feature"><i class="fas fa-check-circle" style="color: var(--success);"></i>24/7 emergency support</div>
+                    <div class="safety-feature"><i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i>Avoid night travel</div>
+                </div>
+            </div>
+
+            <div class="planner-section">
+                <h3><i class="fas fa-map-marked-alt"></i> Popular Destinations</h3>
+                <div class="quick-destinations">
+                    <div class="destination-chip" onclick="quickPlan('Goa Beach Trip')">🏖️ Goa</div>
+                    <div class="destination-chip kids-friendly" onclick="quickPlan('Rajasthan Family Trip')">👨‍👩‍👧‍👦 Rajasthan</div>
+                    <div class="destination-chip" onclick="quickPlan('Kerala Backwaters')">🌴 Kerala</div>
+                    <div class="destination-chip" onclick="quickPlan('Manali Adventure')">⛰️ Manali</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="main-content">
+            <div class="chat-header">
+                <span><i class="fas fa-brain"></i> AI Travel Assistant</span>
+                <span><i class="fas fa-magic"></i> Powered by Yatrafy</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai">
+                    <div class="message-icon"><i class="fas fa-robot"></i></div>
+                    <div class="message-content">
+                        <p><strong>✨ Welcome to YatraGuide Advanced!</strong></p>
+                        <p>Now with <strong>Safety Co-Pilot</strong>, <strong>kids-friendly options</strong>, and <strong>itinerary comparisons</strong>.</p>
+                        <p>Try: "Family trip to Goa with kids" or click Kids Goa above!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-section">
+                <div class="input-wrapper">
+                    <input type="text" id="userInput" placeholder="Plan family trip to Goa with 2 kids (5 & 8 yrs)..." onkeypress="handleKeyPress(event)">
+                </div>
+                <button class="send-btn" onclick="sendUserMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="trip-summary">
+            <div class="summary-header">
+                <div class="summary-title"><i class="fas fa-clipboard-list"></i> Trip Summary</div>
+            </div>
+            <div class="current-trip" id="currentTrip">
+                <div class="trip-destination" id="tripDest">No trip selected</div>
+                <div class="trip-status">Start planning your adventure!</div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-value" id="savedTime">₹0</div>
+                    <div>Saved vs Manual</div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value" id="totalValue">0%</div>
+                    <div>Best Price Guarantee</div>
+                </div>
+            </div>
+            <div style="margin-top: 25px;">
+                <button class="btn btn-primary" onclick="showItinerary()">View Itinerary</button>
+                <button class="btn btn-secondary">Share Trip</button>
+            </div>
+        </div>
+    </div>
+
+   <script>
+    let currentTrip = null;
+    let isTyping = false;
+    let selectedItinerary = null;
+    let currentDestination = null;
+    let currentTripType = null;
+
+    // Enhanced destination database
+    const destinationDatabase = {
+        'goa': {
+            name: 'Goa',
+            icon: '🏖️',
+            budget: { price: '₹18,500', duration: '5D/4N', safety: 94, hotel: '3-star beach hotel', flight: 'Economy' },
+            balanced: { price: '₹24,800', duration: '5D/4N', safety: 97, hotel: '4-star resort', flight: 'Direct' },
+            luxury: { price: '₹38,200', duration: '6D/5N', safety: 99, hotel: '5-star beach villa', flight: 'Business' },
+            kidsActivities: ['Kids play area', 'Beach safety lessons', 'Kids cooking class'],
+            adultActivities: ['Water sports', 'Night markets', 'Heritage tours'],
+            safetyTips: ['Avoid isolated beaches at night', 'Use licensed water sports operators', 'Stay hydrated']
+        },
+        'kerala': {
+            name: 'Kerala',
+            icon: '🌴',
+            budget: { price: '₹22,000', duration: '6D/5N', safety: 96, hotel: '3-star backwater view', flight: 'Economy' },
+            balanced: { price: '₹32,500', duration: '7D/6N', safety: 98, hotel: '4-star heritage', flight: 'Direct' },
+            luxury: { price: '₹45,000', duration: '8D/7N', safety: 99, hotel: '5-star houseboat', flight: 'Business' },
+            kidsActivities: ['Elephant sanctuary visit', 'Traditional boat rides', 'Spice farm tour'],
+            adultActivities: ['Ayurvedic spa', 'Kathakali shows', 'Tea plantation tours'],
+            safetyTips: ['Monsoon season precautions', 'Wildlife area guidelines', 'Water activity supervision']
+        },
+        'manali': {
+            name: 'Manali',
+            icon: '⛰️',
+            budget: { price: '₹16,500', duration: '4D/3N', safety: 92, hotel: '3-star mountain view', flight: 'Economy + Road' },
+            balanced: { price: '₹28,000', duration: '5D/4N', safety: 95, hotel: '4-star luxury resort', flight: 'Direct + Private' },
+            luxury: { price: '₹42,000', duration: '6D/5N', safety: 97, hotel: '5-star ski resort', flight: 'Business + Helicopter' },
+            kidsActivities: ['Snow play area', 'Cable car rides', 'Adventure park'],
+            adultActivities: ['Skiing', 'Trekking', 'Hot springs'],
+            safetyTips: ['Altitude sickness prevention', 'Winter gear required', 'Guided tours recommended']
+        },
+        'rajasthan': {
+            name: 'Rajasthan',
+            icon: '🏰',
+            budget: { price: '₹25,000', duration: '7D/6N', safety: 93, hotel: '3-star heritage', flight: 'Economy' },
+            balanced: { price: '₹35,000', duration: '8D/7N', safety: 96, hotel: '4-star palace', flight: 'Direct' },
+            luxury: { price: '₹52,000', duration: '10D/9N', safety: 98, hotel: '5-star royal palace', flight: 'Business' },
+            kidsActivities: ['Camel rides', 'Puppet shows', 'Fort exploration'],
+            adultActivities: ['Desert safari', 'Cultural performances', 'Shopping tours'],
+            safetyTips: ['Summer heat precautions', 'Desert travel preparation', 'Local guide recommended']
+        },
+        'andaman': {
+            name: 'Andaman',
+            icon: '🐠',
+            budget: { price: '₹28,000', duration: '6D/5N', safety: 91, hotel: '3-star beachfront', flight: 'Economy + Ferry' },
+            balanced: { price: '₹38,500', duration: '7D/6N', safety: 94, hotel: '4-star island resort', flight: 'Direct + Speedboat' },
+            luxury: { price: '₹55,000', duration: '8D/7N', safety: 96, hotel: '5-star private island', flight: 'Business + Private' },
+            kidsActivities: ['Glass bottom boat', 'Light & sound show', 'Marine museum'],
+            adultActivities: ['Scuba diving', 'Island hopping', 'Snorkeling'],
+            safetyTips: ['Monsoon season alerts', 'Marine activity safety', 'Permit requirements']
+        }
+    };
+
+    // Trip type database
+    const tripTypeDatabase = {
+        'family': {
+            icon: '👨‍👩‍👧‍👦',
+            focus: 'kids-friendly',
+            features: ['Child-safe accommodations', 'Kids activities', 'Family dining options', 'Medical facilities proximity'],
+            safety: 'High family safety rating'
+        },
+        'solo': {
+            icon: '🚶‍♀️',
+            focus: 'safety-first',
+            features: ['Single occupancy rates', 'Group activity options', 'Safe transportation', 'Local meetup opportunities'],
+            safety: 'Women safety prioritized'
+        },
+        'couple': {
+            icon: '💑',
+            focus: 'romantic',
+            features: ['Private experiences', 'Couple activities', 'Romantic dining', 'Spa packages'],
+            safety: 'Privacy ensured'
+        },
+        'adventure': {
+            icon: '🧗‍♂️',
+            focus: 'thrill-seeking',
+            features: ['Adventure sports', 'Expert guides', 'Safety equipment', 'Emergency protocols'],
+            safety: 'Adventure safety certified'
+        },
+        'corporate': {
+            icon: '💼',
+            focus: 'business',
+            features: ['Near client locations', 'High-speed internet', 'Meeting facilities', 'Expense tracking'],
+            safety: 'Business district safety'
+        }
+    };
+
+    function sendUserMessage() {
+        const input = document.getElementById('userInput');
+        const message = input.value.trim();
+        if (!message) return;
+        
+        addMessage(message, 'user');
+        input.value = '';
+        analyzeAndRespond(message);
+    }
+
+    function quickPlan(destination) {
+        addMessage(`Planning ${destination}...`, 'user');
+        analyzeAndRespond(destination);
+    }
+
+    function analyzeAndRespond(userMessage) {
+        showTypingIndicator();
+        
+        // Parse user message for destination and trip type
+        const lowerMsg = userMessage.toLowerCase();
+        currentDestination = null;
+        currentTripType = null;
+        
+        // Detect destination
+        for (const [key, data] of Object.entries(destinationDatabase)) {
+            if (lowerMsg.includes(key) || lowerMsg.includes(data.name.toLowerCase())) {
+                currentDestination = key;
+                break;
+            }
+        }
+        
+        // Default to Goa if no destination detected
+        if (!currentDestination) currentDestination = 'goa';
+        
+        // Detect trip type
+        for (const [key, data] of Object.entries(tripTypeDatabase)) {
+            if (lowerMsg.includes(key)) {
+                currentTripType = key;
+                break;
+            }
+        }
+        
+        // Detect kids/family
+        if (!currentTripType && (lowerMsg.includes('kid') || lowerMsg.includes('child') || lowerMsg.includes('family'))) {
+            currentTripType = 'family';
+        }
+        
+        // Default trip type
+        if (!currentTripType) currentTripType = 'family';
+        
+        setTimeout(() => {
+            hideTypingIndicator();
+            generatePersonalizedResponse();
+        }, 1800);
+    }
+
+    function generatePersonalizedResponse() {
+        const destData = destinationDatabase[currentDestination];
+        const tripData = tripTypeDatabase[currentTripType];
+        
+        let introMessage = `✨ Perfect choice! Planning your ${tripData.focus} trip to ${destData.name} ${destData.icon}`;
+        
+        if (currentTripType === 'family') {
+            introMessage += ` with special attention to kids' safety and activities!`;
+        } else if (currentTripType === 'solo') {
+            introMessage += ` with enhanced safety features for solo travelers!`;
+        }
+        
+        addMessage(introMessage, 'ai');
+        
+        // Add destination-specific safety tips
+        setTimeout(() => {
+            addMessage(`🏆 <strong>${destData.name} Safety Highlights:</strong><br>` +
+                       destData.safetyTips.map(tip => `✓ ${tip}`).join('<br>'), 'ai');
+            
+            // Show itinerary comparison
+            setTimeout(() => {
+                showItineraryComparison(destData, tripData);
+            }, 800);
+        }, 500);
+    }
+
+    function showItineraryComparison(destData, tripData) {
+        const comparisonHTML = `
+            <div style="margin: 20px 0;">
+                <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 20px;">
+                    <i class="fas fa-balance-scale"></i> Customized ${destData.name} ${tripData.icon} Itineraries
+                </h3>
+                <div class="comparison-grid">
+                    <!-- Budget Option -->
+                    <div class="itinerary-card budget" onclick="selectItinerary('budget', this)">
+                        <div class="itinerary-header">
+                            <div class="itinerary-name">${tripData.focus.charAt(0).toUpperCase() + tripData.focus.slice(1)} Budget</div>
+                            <div class="itinerary-price">${destData.budget.price}</div>
+                        </div>
+                        <div class="itinerary-score">
+                            <i class="fas fa-star"></i> Safety: ${destData.budget.safety}% 
+                            ${currentTripType === 'family' ? '<span class="kids-indicator">Kids OK</span>' : ''}
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-plane"></i> ${destData.budget.flight}</div>
+                            <div class="feature-item"><i class="fas fa-hotel"></i> ${destData.budget.hotel}</div>
+                            <div class="feature-item"><i class="fas fa-calendar-alt"></i> ${destData.budget.duration}</div>
+                            ${currentTripType === 'family' ? `<div class="feature-item"><i class="fas fa-child"></i> ${destData.kidsActivities[0]}</div>` : ''}
+                            <div class="feature-item"><i class="fas fa-shield-alt"></i> Basic safety package</div>
+                        </div>
+                        <button class="select-btn">Select Budget</button>
+                    </div>
+                    
+                    <!-- Balanced Option -->
+                    <div class="itinerary-card balanced selected" onclick="selectItinerary('balanced', this)">
+                        <div class="itinerary-header">
+                            <div class="itinerary-name">${tripData.focus.charAt(0).toUpperCase() + tripData.focus.slice(1)} Premium</div>
+                            <div class="itinerary-price">${destData.balanced.price}</div>
+                        </div>
+                        <div class="itinerary-score">
+                            <i class="fas fa-star"></i> Safety: ${destData.balanced.safety}% 
+                            ${currentTripType === 'family' ? '<span class="kids-indicator">Kids Great</span>' : ''}
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-plane"></i> ${destData.balanced.flight}</div>
+                            <div class="feature-item"><i class="fas fa-hotel"></i> ${destData.balanced.hotel}</div>
+                            <div class="feature-item"><i class="fas fa-calendar-alt"></i> ${destData.balanced.duration}</div>
+                            ${currentTripType === 'family' ? `<div class="feature-item"><i class="fas fa-child"></i> ${destData.kidsActivities[1]}</div>` : ''}
+                            <div class="feature-item"><i class="fas fa-shield-alt"></i> Safety Co-Pilot Pro</div>
+                        </div>
+                        <button class="select-btn">Recommended ✓</button>
+                    </div>
+                    
+                    <!-- Luxury Option -->
+                    <div class="itinerary-card luxury" onclick="selectItinerary('luxury', this)">
+                        <div class="itinerary-header">
+                            <div class="itinerary-name">${tripData.focus.charAt(0).toUpperCase() + tripData.focus.slice(1)} Luxury</div>
+                            <div class="itinerary-price">${destData.luxury.price}</div>
+                        </div>
+                        <div class="itinerary-score">
+                            <i class="fas fa-star"></i> Safety: ${destData.luxury.safety}% 
+                            ${currentTripType === 'family' ? '<span class="kids-indicator">Kids VIP</span>' : ''}
+                        </div>
+                        <div class="feature-list">
+                            <div class="feature-item"><i class="fas fa-plane"></i> ${destData.luxury.flight}</div>
+                            <div class="feature-item"><i class="fas fa-hotel"></i> ${destData.luxury.hotel}</div>
+                            <div class="feature-item"><i class="fas fa-calendar-alt"></i> ${destData.luxury.duration}</div>
+                            ${currentTripType === 'family' ? `<div class="feature-item"><i class="fas fa-child"></i> ${destData.kidsActivities[2]}</div>` : ''}
+                            <div class="feature-item"><i class="fas fa-shield-alt"></i> 24/7 concierge security</div>
+                        </div>
+                        <button class="select-btn">Select Luxury</button>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="confirmSelectedItinerary()" style="max-width: 300px; margin: 0 auto;">
+                        <i class="fas fa-check"></i> Book Selected Itinerary
+                    </button>
+                </div>
+            </div>
+        `;
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        contentDiv.innerHTML = comparisonHTML;
+
+        const messageDiv = createMessage('ai', contentDiv);
+        document.getElementById('chatMessages').appendChild(messageDiv);
+        scrollToBottom();
+    }
+
+    function selectItinerary(type, element) {
+        selectedItinerary = type;
+        document.querySelectorAll('.itinerary-card').forEach(card => card.classList.remove('selected'));
+        element.classList.add('selected');
+    }
+
+    function confirmSelectedItinerary() {
+        if (!selectedItinerary || !currentDestination) {
+            addMessage('Please select an itinerary first!', 'ai');
+            return;
+        }
+        
+        const destData = destinationDatabase[currentDestination];
+        const tripData = tripTypeDatabase[currentTripType] || tripTypeDatabase['family'];
+        const price = destData[selectedItinerary].price;
+        
+        currentTrip = { 
+            destination: destData.name, 
+            price: price, 
+            type: `${tripData.focus} ${selectedItinerary}` 
+        };
+        
+        updateTripSummary(destData.name, price);
+        
+        // Generate confirmation message with trip-specific details
+        let confirmationMsg = `✅ ${tripData.focus.charAt(0).toUpperCase() + tripData.focus.slice(1)} ${selectedItinerary} package to ${destData.name} booked! `;
+        confirmationMsg += `Safety Co-Pilot activated with ${destData[selectedItinerary].safety}% safety rating. `;
+        
+        if (currentTripType === 'family') {
+            confirmationMsg += 'Kids activity schedule included. ';
+        }
+        
+        confirmationMsg += 'Complete itinerary with local contacts emailed.';
+        
+        addMessage(confirmationMsg, 'ai');
+        
+        // Add post-booking tips
+        setTimeout(() => {
+            addMessage(`📋 <strong>${destData.name} Pre-Trip Checklist:</strong><br>` +
+                       `• Pack ${destData.name === 'Manali' ? 'warm clothes' : destData.name === 'Goa' ? 'beachwear' : 'comfortable shoes'}<br>` +
+                       `• Download offline maps<br>` +
+                       `• Share itinerary with emergency contacts<br>` +
+                       `• Check visa requirements if applicable`, 'ai');
+        }, 1000);
+    }
+
+    function updateTripSummary(dest, price) {
+        document.getElementById('tripDest').innerHTML = `${dest} • ${price}`;
+        
+        // Calculate savings based on destination and plan type
+        const savings = {
+            'goa': { budget: '₹9,500', balanced: '₹12,200', luxury: '₹18,000' },
+            'kerala': { budget: '₹11,000', balanced: '₹15,500', luxury: '₹22,000' },
+            'manali': { budget: '₹8,200', balanced: '₹14,000', luxury: '₹21,000' },
+            'rajasthan': { budget: '₹12,500', balanced: '₹17,000', luxury: '₹25,000' },
+            'andaman': { budget: '₹14,000', balanced: '₹19,500', luxury: '₹28,000' }
+        };
+        
+        const valuePercent = {
+            'budget': '38%',
+            'balanced': '42%',
+            'luxury': '48%'
+        };
+        
+        if (currentDestination && selectedItinerary) {
+            document.getElementById('savedTime').textContent = savings[currentDestination][selectedItinerary];
+            document.getElementById('totalValue').textContent = valuePercent[selectedItinerary];
+        }
+    }
+
+    // Helper functions (unchanged from original)
+    function createMessage(sender, contentDiv) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}`;
+        const iconDiv = document.createElement('div');
+        iconDiv.className = 'message-icon';
+        iconDiv.innerHTML = `<i class="fas fa-${sender === 'ai' ? 'robot' : 'user'}"></i>`;
+        if (sender === 'user') {
+            messageDiv.appendChild(contentDiv);
+            messageDiv.appendChild(iconDiv);
+        } else {
+            messageDiv.appendChild(iconDiv);
+            messageDiv.appendChild(contentDiv);
+        }
+        return messageDiv;
+    }
+
+    function addMessage(text, sender) {
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        contentDiv.innerHTML = `<p>${text}</p>`;
+        const messageDiv = createMessage(sender, contentDiv);
+        document.getElementById('chatMessages').appendChild(messageDiv);
+        scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+        if (isTyping) return;
+        isTyping = true;
+        const typingDiv = document.createElement('div');
+        typingDiv.id = 'typingIndicator';
+        typingDiv.className = 'message ai';
+        typingDiv.innerHTML = `
+            <div class="message-icon"><i class="fas fa-robot"></i></div>
+            <div class="message-content typing-indicator">
+                <div>Analyzing destinations & generating safety-checked itineraries...</div>
+                <div class="typing-dots"><span></span><span></span><span></span></div>
+            </div>
+        `;
+        document.getElementById('chatMessages').appendChild(typingDiv);
+        scrollToBottom();
+    }
+
+    function hideTypingIndicator() {
+        const typing = document.getElementById('typingIndicator');
+        if (typing) typing.remove();
+        isTyping = false;
+    }
+
+    function scrollToBottom() {
+        document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+    }
+
+    function handleKeyPress(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendUserMessage();
+        }
+    }
+
+    // New function for direct queries
+    function showItinerary() {
+        if (currentTrip) {
+            addMessage(`📅 <strong>${currentTrip.destination} Itinerary Preview:</strong><br>` +
+                       `Day 1: Arrival & hotel check-in<br>` +
+                       `Day 2: Local exploration & activities<br>` +
+                       `Day 3: Special experiences<br>` +
+                       `Day 4: Free day / optional tours<br>` +
+                       `Day 5: Departure<br><br>` +
+                       `<em>Full detailed itinerary sent to your email.</em>`, 'ai');
+        } else {
+            addMessage('Please plan and book a trip first to view the itinerary!', 'ai');
+        }
+    }
+
+    window.addEventListener('DOMContentLoaded', scrollToBottom);
+
+    // Enhanced quick destination chips
+    document.querySelectorAll('.destination-chip').forEach(chip => {
+        chip.addEventListener('click', function() {
+            const dest = this.textContent.replace(/[^a-zA-Z]/g, '');
+            quickPlan(`${dest.toLowerCase()} family trip`);
+        });
+    });
+</script>
+</body>
+</html>
